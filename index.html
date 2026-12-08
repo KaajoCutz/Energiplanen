@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Energiplanen – vad ska du göra först med ditt hus?</title>
+<meta name="description" content="Oberoende energiplan för villaägare: se vad ditt hus kostar, vilka åtgärder som lönar sig först och vilka du kan hoppa över.">
+<meta name="theme-color" content="#12263A">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{--ink:#12263A;--acc:#0B6E6E;--acc2:#095858;--bg:#F4F7F9;--line:#D3DCE3;--mut:#55677A}
+body{font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden;font-variant-numeric:tabular-nums}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.navbar{position:sticky;top:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;gap:25px;padding:14px 5%;background:#fff;border-bottom:1px solid var(--line)}
+.logo{color:var(--ink);text-decoration:none;font-size:1.25rem;font-weight:700}
+.nav-links{display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:center}
+.nav-links a{color:var(--ink);text-decoration:none;font-size:.95rem}
+.nav-links a:hover{color:var(--acc)}
+.nav-cta{padding:8px 18px;background:var(--acc);border-radius:8px;color:#fff!important}
+.nav-cta:hover{background:var(--acc2)}
+section{padding:72px 20px}
+section>h2{text-align:center;font-size:clamp(1.8rem,4.5vw,2.3rem);font-weight:700;margin-bottom:12px;letter-spacing:-.01em}
+section>p{max-width:700px;text-align:center;margin:0 auto 34px;color:var(--mut)}
+header{min-height:68vh;display:flex;align-items:center;padding:60px 5%;background:var(--ink);color:#fff}
+.overlay{width:min(1000px,100%);margin:0 auto}
+header h1{margin-bottom:14px;font-size:clamp(2.4rem,6.5vw,4.2rem);line-height:1.05;font-weight:700;letter-spacing:-.02em}
+.tag{margin-bottom:22px;color:#9FD6D0;font-weight:600}
+.sub{max-width:640px;margin-bottom:32px;color:#D5E0E8;font-size:1.3rem}
+.btn{display:inline-block;min-width:180px;padding:13px 24px;border:2px solid var(--acc);border-radius:8px;background:var(--acc);color:#fff;font-weight:600;text-decoration:none;cursor:pointer;font-size:1rem;text-align:center}
+.btn:hover{background:var(--acc2);border-color:var(--acc2)}
+.btn.sec{background:transparent;color:var(--ink);border-color:var(--ink)}
+header .btn{background:#fff;color:var(--ink);border-color:#fff}
+header .btn:hover{background:#E6EEF3;border-color:#E6EEF3}
+.tool{max-width:1000px;margin:auto}
+.box{padding:24px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+label{display:block;margin-bottom:7px;color:var(--ink);font-weight:600;font-size:.92rem}
+select,input[type=number],input[type=text],input[type=email],input[type=tel]{width:100%;padding:11px;background:#fff;color:var(--ink);border:1px solid #AEBBC6;border-radius:8px;font-size:1rem;font-family:inherit}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.hint{color:var(--mut);font-size:.8rem;margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:24px 0}
+.stat{padding:22px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:12px}
+.stat b{display:block;font-size:2rem;font-weight:700;color:var(--acc);line-height:1.15}
+.stat span{color:var(--mut);font-size:.9rem}
+.verdict{margin:0 0 22px;text-align:center;font-size:1.1rem}
+.bar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:10px 0 8px;background:#E4EAEF}
+.bar i{display:block;height:100%}
+.legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--mut);font-size:.85rem}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+h3.t{margin:32px 0 14px;font-size:1.25rem;font-weight:700;color:var(--ink)}
+.plan{display:grid;gap:12px}
+.step{display:grid;grid-template-columns:44px 1fr auto;gap:16px;align-items:center;padding:18px 20px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.step .n{font-size:1.6rem;font-weight:700;color:var(--acc);text-align:center}
+.step h4{font-size:1.05rem;margin-bottom:2px}
+.step p{color:var(--mut);font-size:.88rem}
+.step .r{text-align:right;color:var(--ink);font-weight:700;white-space:nowrap}
+.step .r small{display:block;color:var(--mut);font-weight:400}
+.step.skip{background:transparent;border-style:dashed}
+.step.skip .n{color:var(--mut)}
+.note{max-width:750px;margin:18px auto 0;text-align:center;color:var(--mut);font-size:.82rem}
+.cta{margin-top:28px;text-align:center}
+#offert{background:#fff;border-top:1px solid var(--line)}
+form.q{max-width:560px;margin:auto;display:grid;gap:14px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:.85rem}
+.chk input{margin-top:4px;accent-color:var(--acc)}
+#msg{text-align:center;color:var(--acc);font-weight:600;margin-top:12px}
+.cards{max-width:1000px;margin:24px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{display:block;padding:24px 22px;background:#fff;border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none}
+.card h3{color:var(--ink);margin-bottom:6px}.card p{color:var(--mut);font-size:.9rem}
+.card:hover{border-color:var(--acc)}
+#faq{background:#fff;border-top:1px solid var(--line)}
+details{max-width:800px;margin:0 auto 12px;padding:16px 20px;background:var(--bg);border:1px solid var(--line);border-radius:10px}
+summary{cursor:pointer;font-weight:600}
+details p,details li{margin-top:8px;color:var(--mut);font-size:.92rem}
+details ul{padding-left:20px}
+footer{padding:36px 20px;text-align:center;color:var(--mut);font-size:.85rem;border-top:1px solid var(--line)}
+footer strong{color:var(--ink)}
+@media(max-width:700px){.navbar{flex-direction:column;gap:10px}.step{grid-template-columns:36px 1fr}.step .r{grid-column:2;text-align:left}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <a class="logo" href="#home">Energiplanen</a>
+  <div class="nav-links">
+    <a href="#faq">Så räknar vi</a>
+    <a href="#om">Om och integritet</a>
+    <a href="#verktyg" class="nav-cta">Se min plan</a>
+  </div>
+</nav>
+
+<header id="home">
+  <div class="overlay">
+    <h1>Energiplanen</h1>
+    <p class="tag">För villaägare i Sverige</p>
+    <p class="sub">Vad ska du göra först med ditt hus – och vad ska du låta bli?</p>
+    <a class="btn" href="#verktyg">Se min plan</a>
+  </div>
+</header>
+
+<main>
+<section id="verktyg">
+  <h2>Din energiplan</h2>
+  <p>Fyra svar räcker. Vi säljer ingen produkt själva, så planen visar också vad som inte lönar sig för just ditt hus.</p>
+  <div class="tool">
+    <div class="box grid4">
+      <div><label for="zone">Elområde</label>
+        <select id="zone"><option value="SE1">SE1 – Luleå</option><option value="SE2">SE2 – Sundsvall</option><option value="SE3" selected>SE3 – Stockholm, Göteborg</option><option value="SE4">SE4 – Malmö</option></select>
+        <div class="hint">Jönköping och Skara tillhör SE3.</div></div>
+      <div><label for="area">Boyta: <span id="areaOut">140</span> m²</label>
+        <input type="range" id="area" min="60" max="300" step="5" value="140"></div>
+      <div><label for="heat">Uppvärmning</label>
+        <select id="heat"><option value="d" selected>Direktel (elradiatorer)</option><option value="v">Vattenburen el (elpanna)</option><option value="l">Luft-luftvärmepump + el</option><option value="b">Bergvärme / luft-vatten</option><option value="f">Fjärrvärme, ved eller pellets</option></select></div>
+      <div><label for="kwh">Årsförbrukning (kWh)</label>
+        <input type="number" id="kwh" min="0" step="500" placeholder="Vet inte – vi uppskattar">
+        <div class="hint">Står på din elräkning.</div></div>
+    </div>
+
+    <div id="out" style="margin-top:28px"></div>
+
+    <h3 class="t">Justera och se vad som händer</h3>
+    <div class="box grid4">
+      <div><label for="deg">Sänk temperaturen: <span id="degOut">1</span> °C</label>
+        <input type="range" id="deg" min="0" max="3" step="1" value="1"></div>
+      <div><label for="kw">Solceller: <span id="kwOut">8</span> kW</label>
+        <input type="range" id="kw" min="0" max="15" step="1" value="8"></div>
+      <div><label for="shock">Elpris</label>
+        <select id="shock"><option value="1">Normalt</option><option value="1.35">Dyr vinter (+35 %)</option><option value="1.7">Mycket dyrt (+70 %)</option></select>
+        <div class="hint">Testa planen i ett dyrt scenario.</div></div>
+    </div>
+    <div class="cta" id="cta"></div>
+    <p class="note">Alla siffror är uppskattningar för ett typiskt hus, inte en offert. Antaganden finns under Så räknar vi.</p>
+  </div>
+</section>
+
+<section id="offert" hidden>
+  <h2>Få en riktig offert</h2>
+  <p id="offertText">Vi skickar din plan till installatörer som kan ge ett prisförslag. Du förbinder dig inte till något.</p>
+  <form class="q" id="qf">
+    <div><label for="nm">Namn</label><input type="text" id="nm" required autocomplete="name"></div>
+    <div><label for="tel">Telefon eller e-post</label><input type="text" id="tel" required></div>
+    <div><label for="pn">Postnummer</label><input type="text" id="pn" required inputmode="numeric" maxlength="6"></div>
+    <div class="chk"><input type="checkbox" id="ok" required><label for="ok" style="font-weight:400;margin:0">Jag godkänner att mina uppgifter och min beräkning skickas till installatörer som kontaktar mig med ett erbjudande. Jag kan när som helst be dem radera uppgifterna.</label></div>
+    <button class="btn" type="submit">Skicka förfrågan</button>
+    <div id="msg" role="status"></div>
+  </form>
+</section>
+
+<section id="elavtal" style="padding-top:10px">
+  <div class="cards">
+    <!-- BYT UT href mot din affiliatelänk (Adtraction, Awin m.fl.) -->
+    <a class="card" href="#" rel="sponsored noopener" target="_blank"><h3>Jämför elavtal</h3><p>Ett dyrt eller anvisat avtal kostar ofta tusentals kronor extra per år. Jämför innan du bestämmer dig. Annonslänk.</p></a>
+    <a class="card" href="https://elpriskollen.se" rel="noopener" target="_blank"><h3>Elpriskollen</h3><p>Energimarknadsinspektionens oberoende jämförelse av elavtal.</p></a>
+  </div>
+</section>
+
+<section id="faq">
+  <h2>Så räknar vi</h2>
+  <details><summary>Vilka antaganden används?</summary><ul id="assume"></ul></details>
+  <details><summary>Hur kan planen vara oberoende?</summary><p>Vi tillverkar och installerar ingenting. Vi får ersättning om du skickar en förfrågan eller byter elavtal via våra länkar, och sådana länkar märks som annonser. Planen visar också åtgärder som inte lönar sig.</p></details>
+  <details><summary>Varför ändras ordningen?</summary><p>Åtgärder påverkar varandra. En värmepump sänker din elförbrukning, vilket minskar hur mycket solelen är värd. Därför räknas varje steg efter de som kommer före.</p></details>
+  <details><summary>Sparar ni mina uppgifter?</summary><p>Nej, inte om du bara använder kalkylatorn. Skickar du en förfrågan delas dina uppgifter med de installatörer du godkänner.</p></details>
+</section>
+<section id="om">
+  <h2>Om tjänsten och integritet</h2>
+  <details open><summary>Vem står bakom?</summary><p>Energiplanen drivs av [DITT NAMN ELLER FIRMA]. Kontakt: [DIN E-POSTADRESS]. Vi tillverkar och installerar ingenting. Vi kan få ersättning när du skickar en förfrågan eller byter elavtal via våra länkar.</p></details>
+  <details><summary>Så hanterar vi personuppgifter</summary><ul>
+    <li>Personuppgiftsansvarig: [DITT NAMN ELLER FIRMA], [DIN E-POSTADRESS].</li>
+    <li>Använder du bara kalkylatorn sparar vi ingenting. Det du fyller i stannar i din webbläsare.</li>
+    <li>Skickar du en förfrågan behandlar vi ditt namn, din kontaktuppgift, ditt postnummer och din beräkning för att förmedla dem till de installatörer du godkänner. Rättslig grund är ditt samtycke.</li>
+    <li>Uppgifterna hanteras via formulärtjänsten [FORMSPREE ELLER ANNAN TJÄNST] och lämnas till installatörer som kontaktar dig. Vi sparar dem i [ANGE TID, t.ex. 12 månader].</li>
+    <li>Du kan återkalla ditt samtycke och begära utdrag eller radering genom att mejla oss. Du kan också klaga hos Integritetsskyddsmyndigheten (IMY).</li></ul></details>
+  <details><summary>Källor</summary><ul>
+    <li><a href="https://www.skatteverket.se/privat/fastigheterochbostad/gronteknik.4.676f4884175c97df4192870.html" rel="noopener">Skatteverket: skattereduktion för grön teknik</a></li>
+    <li><a href="https://data.riksdagen.se/dokument/HC03109.html" rel="noopener">Proposition 2024/25:109: sänkt avdrag för solceller från 20 till 15 procent</a></li>
+    <li><a href="https://elpriskollen.se" rel="noopener">Energimarknadsinspektionen: Elpriskollen</a></li></ul></details>
+</section>
+</main>
+
+<footer><p>&copy; 2026 <strong>Energiplanen</strong> – en uppskattning, inte rådgivning. Kontrollera alltid med en installatör och Skatteverket.</p></footer>
+
+<script>
+/* ===== ANTAGANDEN – kontrollera och uppdatera regelbundet ===== */
+const C={updated:'december 2026',
+ price:{SE1:1.2,SE2:1.2,SE3:1.5,SE4:1.7},      // kr/kWh inkl. nät, skatt och moms (grov uppskattning)
+ yield:{SE1:800,SE2:850,SE3:900,SE4:920},      // kWh per installerad kW solceller och år
+ sell:0.5, solarKw:14000, avdrag:0.1455,       // 15 % av 97 % av totalpriset vid fast pris (Skatteverket, prop. 2024/25:109)
+ ll:{cost:35000,save:.35}, lv:{cost:140000,save:.6},
+ temp:.05, avtal:.06, maxPay:15, self:.4,
+ FORM:'https://formspree.io/f/XXXX'};          // byt mot din formulär-URL
+const $=id=>document.getElementById(id);
+const kr=n=>Math.round(n/100)*100,fk=n=>kr(n).toLocaleString('sv-SE')+' kr';
+const HK={d:100,v:85,l:55,b:30,f:0};
+let plan=[];
+
+function calc(){
+  const z=$('zone').value,A=+$('area').value,h=$('heat').value,kw=+$('kw').value,deg=+$('deg').value,sh=+$('shock').value,inp=+$('kwh').value;
+  const price=C.price[z]*sh,base=3000+A*12,est=base+A*HK[h],cons0=inp>0?inp:est;
+  const heat0=HK[h]?Math.max(0,cons0-base):0,cost0=cons0*price;
+  const M=[];
+  if(deg>0&&heat0>0)M.push({id:'temp',n:'Sänk temperaturen '+deg+' °C',inv:0,run:s=>{const k=s.heat*C.temp*deg;return{kr:k*price,dc:k,dh:k}}});
+  if(h==='d')M.push({id:'ll',n:'Luft-luftvärmepump',inv:C.ll.cost,run:s=>{const k=s.heat*C.ll.save;return{kr:k*price,dc:k,dh:k}}});
+  if(h==='v')M.push({id:'lv',n:'Luft-vattenvärmepump',inv:C.lv.cost,run:s=>{const k=s.heat*C.lv.save;return{kr:k*price,dc:k,dh:k}}});
+  if(kw>0)M.push({id:'sun',n:'Solceller ('+kw+' kW)',inv:kw*C.solarKw*(1-C.avdrag),run:s=>{const p=kw*C.yield[z],e=Math.min(p*C.self,s.cons*C.self);return{kr:e*price+(p-e)*C.sell,dc:e,dh:0}}});
+  M.push({id:'avtal',n:'Byt elavtal',inv:0,run:s=>({kr:s.cons*C.avtal,dc:0,dh:0})});
+  const pb=(m,r)=>r.kr<=0?Infinity:m.inv/r.kr;
+  M.forEach(m=>m.p0=pb(m,m.run({cons:cons0,heat:heat0})));
+  M.sort((a,b)=>a.p0-b.p0);
+  const s={cons:cons0,heat:heat0};let tot=0,inv=0;plan=[];
+  M.forEach(m=>{const r=m.run(s),p=pb(m,r),skip=p>C.maxPay;
+    if(!skip){s.cons-=r.dc;s.heat-=r.dh;tot+=r.kr;inv+=m.inv}
+    plan.push({...m,kr:r.kr,p,skip});});
+  const heatShare=cons0?heat0/cons0:0,diff=inp>0?(cons0/est-1)*100:null;
+  return{cost0,tot,inv,heatShare,diff,cons0,price,h,kw};
+}
+
+function render(){
+  $('areaOut').textContent=$('area').value;$('degOut').textContent=$('deg').value;$('kwOut').textContent=$('kw').value;
+  const R=calc();
+  let v='';
+  if(R.diff!==null)v=Math.abs(R.diff)<10?'Din förbrukning ligger ungefär som ett typiskt hus av din storlek.':R.diff>0?'Du ligger ca '+Math.round(R.diff)+' % över ett typiskt hus av din storlek.':'Du ligger ca '+Math.round(-R.diff)+' % under ett typiskt hus av din storlek.';
+  const hp=Math.round(R.heatShare*100);
+  $('out').innerHTML=(v?'<p class="verdict">'+v+'</p>':'')+
+   '<div class="stats"><div class="stat"><b>'+fk(R.cost0)+'</b><span>ditt hus kostar ca per år</span></div>'+
+   '<div class="stat"><b>'+fk(R.tot)+'</b><span>kan sparas per år med planen</span></div>'+
+   '<div class="stat"><b>'+(R.inv?fk(R.inv):'0 kr')+'</b><span>investering efter avdrag</span></div></div>'+
+   (R.heatShare>0?'<div class="box"><b>Vart pengarna tar vägen</b><div class="bar"><i style="width:'+hp+'%;background:var(--acc)"></i><i style="width:'+(100-hp)+'%;background:#9DB8C4"></i></div><div class="legend"><span><i style="background:var(--acc)"></i>Uppvärmning ca '+hp+' %</span><span><i style="background:#9DB8C4"></i>Hushållsel och varmvatten ca '+(100-hp)+' %</span></div></div>':'')+
+   '<h3 class="t">Din plan, i ordning</h3><div class="plan">'+plan.map((m,i)=>{
+     const n=plan.slice(0,i).filter(x=>!x.skip).length+1;
+     const sub=m.skip?'Hoppa över: tjänar in sig på ca '+(isFinite(m.p)?Math.round(m.p)+' år':'aldrig')+'.':(m.inv?'Kostar ca '+fk(m.inv)+', tjänar in sig på ca '+(Math.round(m.p*2)/2).toString().replace('.',',')+' år.':'Kostar inget.')+(m.id==='sun'&&i>0&&plan.slice(0,i).some(x=>!x.skip&&x.inv)?' Räknad efter åtgärderna före.':'');
+     return '<div class="step'+(m.skip?' skip':'')+'"><div class="n">'+(m.skip?'–':n)+'</div><div><h4>'+m.n+'</h4><p>'+sub+'</p></div><div class="r">'+(m.skip?'':'ca '+fk(m.kr)+'<small>per år</small>')+'</div></div>';}).join('')+'</div>'+
+   (plan.every(m=>m.skip||!m.inv)?'<p class="verdict" style="margin-top:18px">För ditt hus lönar sig ingen större investering just nu. Börja med de gratis stegen.</p>':'');
+  const big=plan.find(m=>!m.skip&&m.inv&&['ll','lv','sun'].includes(m.id));
+  $('cta').innerHTML=big?'<button class="btn" id="goq" type="button">Få offert på '+big.n.toLowerCase()+'</button>':'';
+  if(big){$('goq').onclick=()=>{$('offert').hidden=false;$('offertText').textContent='Vi skickar din plan till installatörer som kan ge ett prisförslag på: '+big.n.toLowerCase()+'. Du förbinder dig inte till något.';$('offert').scrollIntoView({behavior:'smooth'})};}
+  window._sum='Ditt hus kostar ca '+fk(R.cost0)+'/år. Plan: '+plan.filter(m=>!m.skip).map(m=>m.n).join(' → ');
+}
+
+$('assume').innerHTML=['Uppdaterad '+C.updated+'. Grova schablonvärden, ändra dem i koden.',
+ 'Allt-i-pris för el: '+Object.entries(C.price).map(([k,v])=>k+' '+v.toFixed(2).replace('.',',')+' kr/kWh').join(', '),
+ 'Typiskt hus utan egen förbrukning: 3 000 kWh + 12 kWh/m² för hushåll och varmvatten, plus värme efter uppvärmningstyp.',
+ 'Temperatur: '+C.temp*100+' % mindre värme per grad. Luft-luft: '+C.ll.save*100+' % mindre värme, ca '+C.ll.cost.toLocaleString('sv-SE')+' kr. Luft-vatten: '+C.lv.save*100+' %, ca '+C.lv.cost.toLocaleString('sv-SE')+' kr.',
+ 'Solceller: '+C.solarKw.toLocaleString('sv-SE')+' kr/kW, grönt avdrag 15 % av 97 % av totalpriset (max 50 000 kr per person och år), '+C.self*100+' % egenanvändning, överskott säljs för '+C.sell.toFixed(2).replace('.',',')+' kr/kWh.',
+ 'Elavtal: ca '+C.avtal*100+' öre/kWh i möjlig besparing. Åtgärder som tjänar in sig på mer än '+C.maxPay+' år visas som "hoppa över".'].map(t=>'<li>'+t+'</li>').join('');
+
+['zone','area','heat','kwh','deg','kw','shock'].forEach(id=>$(id).addEventListener('input',render));
+$('qf').addEventListener('submit',async e=>{
+  e.preventDefault();const m=$('msg');
+  if(C.FORM.includes('XXXX')){m.textContent='Demoläge: formuläret är inte kopplat än.';return}
+  try{const fd=new FormData();fd.append('namn',$('nm').value);fd.append('kontakt',$('tel').value);fd.append('postnummer',$('pn').value);fd.append('plan',window._sum);
+    const r=await fetch(C.FORM,{method:'POST',body:fd,headers:{Accept:'application/json'}});
+    m.textContent=r.ok?'Tack! Din förfrågan är skickad.':'Det gick inte att skicka. Försök igen om en stund.';if(r.ok)$('qf').reset();
+  }catch(x){m.textContent='Det gick inte att skicka. Kontrollera uppkopplingen och försök igen.'}
+});
+render();
+</script>
+</body>
+</html>
